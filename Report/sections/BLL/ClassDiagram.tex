@@ -1,0 +1,45 @@
+
+%Describe here the class diagram of your project
+
+\subsection{Class Diagram}
+
+\includegraphics[width=\textwidth]{media/class-diagrams/RESOURCES.png}
+
+\newpage
+We have designed a class diagram that shows all the classes divided into packages: in the report we include only the "Resources" package but we provide a folder in Bitbucket with the other diagrams.
+The resources are all java classes and some of them extend AbstractResource: this is an abstract class that implements the Resource interface. They're exploited to manage REST API.
+\begin{itemize}
+    \item \textbf{User}: every person that uses the application. A user does not necessarily need to be logged in; however, certain operations and resources are restricted and not freely accessible until the login process is performed.
+    \item \textbf{Comic}: one of the comic uploaded by the users (it can either be uploaded by the same user or by others). Among the instance variables we can find a list of Images and a User object (the owner).
+    \item \textbf{Saved}: represents a comic that a user wants to read in the future and that he "saves" in a specific section, in order to have it easily accessible. As instance variables it has a User object and a Comic.
+    \item \textbf{Message}: represents a message sent between two users in a chat, typically used for coordinating the exchange of comics. It contains instance variables for two users: the sender and the receiver.
+
+    \item \textbf{MexFromApp}: a message sent by the application to the user (for example, it can be an error message).
+    \item \textbf{Image}: represents a user's or comic's image.
+    \item \textbf{Negotiation}: A negotiation refers to a user's request sent to the lender, capable of transitioning into an actual exchange upon acceptance, with the comic being delivered to the borrower (details explained in section \ref{Loan-management}).
+    The negotiation resource comprises two users and a comic as instance variables.
+    \item \textbf{ResourceList}: to create a JSON object that contains more than one Rest Resource.
+\end{itemize} 
+
+
+
+\vspace{0.5cm}
+
+\includegraphics[width=\textwidth]{media/class-diagrams/Class_Diagram.drawio.png}
+\newpage
+The class diagram contains (some of) the classes used to handle the homepage,to add a comic in the user's library section and to show the comic's info. 
+We describe three servlets:
+\begin{itemize}
+    \item WelcomeServlet that manages the homepage: the visible comics added  by the web application's users in their library section are divided into groups, according to the category they belong to (comic, manga or graphic novel). In the homepage, you can see the comics divided into these 3 categories even if you are not logged in. Moreover, you can search a comic by name or by collection. 
+    \item ComicServlet performs a lot of operations dealing with comics: In the class diagram, we aim to show functionality for inserting a new comic and providing details such as title, publishing house, ISBN, year of publication, score (the average of reviews from borrowers), condition of the item, category, availability status (whether it is on loan or available), the owner's username, and the comic's image. 
+    \item LoadPhotoServlet allows to show the images of the users and of the comics ( in the class diagram we want to show only the part that deals with the comic).
+\end{itemize} 
+Each servlet extends the AbstractDatabaseServlet which is needed to acquire the connection to the database.
+The Comic resource is almost entirely handled by the ComicServlet: this servlet implements the doGet and the doPost methods. To be more precise, through the doGet method we display the page that show the info of the comic and allow to add and to update it; through the doPost method we can perform the update and the insert, and we can send a loan-request for that comic.\\
+In the same way, the User is managed by the UserServlet.  
+Not all the URIs are freely accessible: while the search and the info of users and comics are, all the other URIs require the authentication (filter is not provided in this class diagram). Users that are not authenticated are redirected to the login page in order to provide their credentials.\\
+We report two of the operations handled by the ComicServlet: the retrieval of comic information and the insertion of a new comic. The GetComicInfoDAO class allows to retrieve the information about a comic stored in the database, given the comic's id, while the InsertComicDAO receives the comic's data provided by the servlet and inserts a new instance in the Comic table of the database. \\
+Regarding the WelcomeServlet, it implements only the doGet method (as details we only show the associated DAO classes: SearchComicByNameDAO, GetUserByUsernameDAO, SelectComicByCategory without specifying their connection to the resources. This approach aim to maintain the readability of the class diagram.). \\
+Finally, for what refers to the LoadPhotoServlet, it implements only the doGet method and handles the Image resource, in particular it handles the retrieval of the images from the database, given the id of the correspondent comic.\\
+Each DAO class extends the AbstractDAO class (which is delegated to the interaction with the database), and defines the doAccess() method. The AbstractDAO abstract class implements the DataAccessObject interface.
+The MexFromApp resource is crucial to communicate messages to the final user – e.g, messages of success when an operation is correctly performed or errors arisen handling the resources. All the resources (for the sake of clarity, in this class diagram we show only 4 of them) are java classes: each one with its constructors and methods to access the resource.

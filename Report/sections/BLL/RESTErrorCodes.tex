@@ -1,0 +1,56 @@
+\subsection{REST Error Codes}
+
+%If needed, add few lines of text, describing the error codes table
+The following is a list containing all of the errors defined in the application. All the errors related to internal errors, such as crashes, servlet or sql exceptions, have codes that starts with E5 while the ones related to other kinds of error starts with E4.
+
+\begin{longtable}{|p{.15\columnwidth}|p{.3\columnwidth} |p{.45\columnwidth}|} 
+\hline
+\textbf{Error Code} & \textbf{HTTP Status Code} & \textbf{Description} 
+\\\hline
+E4A1 & BAD\_REQUEST & Output media type not specified\\
+\hline
+E4A2 & NOT\_ACCEPTABLE & Unsupported output media type\\
+\hline
+E4A3 & BAD\_REQUEST & Input media type not specified\\
+\hline
+E4A4 & UNSUPPORTED\_MEDIA\_TYPE & Unsupported input media type\\
+\hline
+E4A5 & METHOD\_NOT\_ALLOWED & Unsupported operation\\
+\hline
+E4A6 & RESOURCE\_NOT\_FOUND & Unknown resource requested\\
+\hline
+E4A7 & BAD\_REQUEST & Output media type not specified\\
+\hline
+E4A8 & BAD\_REQUEST & Wrong URI format\\
+\hline
+E4B0 & FORBIDDEN & Cannot access, too many penalties\\
+\hline
+E4B1 & BAD\_REQUEST & One or more input fields are empty or missing\\
+\hline
+E4B2 & BAD\_REQUEST & One or more input fields are wrong\\
+\hline
+E4B3 & UNAUTHORIZED & Authorization needed\\
+\hline
+E4B4 & BAD\_REQUEST & User not allowed\\
+\hline
+E4B5 & RESOURCE\_NOT\_FOUND & Resource not found\\
+\hline
+E4B6 & CONFLICT & Resource already exists\\
+\hline
+E4B7 & FORBIDDEN & Cannot access, not enough coins\\
+\hline
+E4B8 & BAD\_REQUEST & Cannot send this request\\
+\hline
+E4B9 & BAD\_REQUEST & Wrong resource provided\\
+\hline
+E500 & METHOD\_NOT\_ALLOWED & The method is not allowed\\
+\hline
+E5A1 & INTERNAL\_SERVER\_ERROR & Unexpected error while processing a resource\\
+\hline
+
+E5A5 & INTERNAL\_SERVER\_ERROR & Cannot create resource\\
+\hline
+
+\caption{Description of the REST error codes of the application}
+\label{tab:termGlossary}
+\end{longtable}

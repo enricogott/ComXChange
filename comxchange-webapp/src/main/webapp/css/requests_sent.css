@@ -1,0 +1,151 @@
+.custom-card {
+    margin: auto; /* Space between cards */
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    /* margin-bottom: 1.5rem !important; */
+    margin-left: 1rem;
+    margin-right: 1rem;
+    justify-content: space-between;
+    /*height: 31.25rem !important; /* Uniform height for all cards */
+    overflow: hidden; /* Ensure excess content is hidden */
+    height: 100% !important;
+}
+
+
+.my-row {
+    margin: 4rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch !important;
+
+}
+
+.my-img {
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), 95%, rgba(0, 0, 0, 0)) !important;
+    width: 100% !important;
+    display: block;
+}
+
+h3{
+    color: darkgreen !important;
+}
+
+
+
+.card-body a {
+    color:black;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.linkChat{
+    position:absolute;
+    bottom:5%;
+    right:5%;
+    background-color: #3C5B6F;
+    border-radius: 50%;
+    color: #FFF0DA;
+    border: none;
+    width:2.5rem;
+    height:2.5rem;
+}
+
+.linkChat i{
+    font-size:130%;
+}
+
+.linkChat:hover{
+    background-color: #3C5B6F;
+    transform: scale(1.1);
+}
+
+.card-title {
+    text-align: center;
+    color: black !important; /* Black text */
+}
+
+.card-title:hover {
+    text-decoration: underline; /* Underline title on hover */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+.button-container{
+    display: flex;
+    gap: 8%;
+    justify-content:center;
+}
+
+.button-container button{
+    background-color:transparent;
+    font-weight: bolder;
+    border:none;
+    font-size:x-large;
+    -webkit-text-stroke: 0.3rem;
+    border-radius: 60%;
+}
+.button-container button[name="delivery_ack_false"]:hover{
+    background-color:rgb(255, 0, 0, 0.2);
+}
+.button-container button[name="delivery_ack_true"]:hover{
+    background-color:rgba(0, 100, 0, 0.2);
+}
+
+.button-container button[name="delivery_ack_false"]{
+    color:red;
+}
+
+.button-container button[name="delivery_ack_true"]{
+    color:darkgreen;
+}
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    /* width: 12%; */
+    height: 12%;
+    background-color: white !important;
+    border: none; /* Remove border */
+    /*padding: 10px 20px;*/
+    color: white;
+    cursor: pointer;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    margin-top: auto; /* Push button to the bottom */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1; /* Ensure overlay is on top of the image */
+}
+
+.overlay button {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    width:100%;
+    height:100%;
+    background: none; /* Remove background */
+    border: none; /* Remove border */
+    color: #212529; /* Text color */
+    font-size: 1rem; /* Text size */
+    cursor: pointer; /* Change cursor on hover */
+}
+
+.overlay button:hover {
+    background-color:#00303F;
+    color: #FFF0DA;
+}
+
+.col-md-6 {
+    margin-bottom: 1.5rem;
+}

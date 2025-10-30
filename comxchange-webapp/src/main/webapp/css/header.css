@@ -1,0 +1,298 @@
+/* Adjusting the padding on the y axis for the drop down menu */
+.dropdown-menu {
+    --bs-dropdown-item-padding-y: 0.45rem;
+}
+
+/* Adding a div as a wrapper to all of the buttons on the left of the header helps with responsiveness of the pages */
+.left-buttons-header{
+    max-width: 100vw;
+    /* The following styling prevents bad design after having logged in */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Customized method used mainly to modify the font of the title */
+.homepage-link {
+    text-decoration: none !important;
+    color: inherit;
+    padding: 0.6rem 1.2rem;
+    font-family: Nabla, serif;
+}
+
+.homepage-link-icon {
+    text-decoration: none;
+    color: #f9f9f9; /* Color almost white to contrast to the teal put for the background */
+    padding: 0.6rem 0.8rem;
+    border-radius: inherit;
+    margin-left: 0.4rem;
+}
+
+#goback{
+    background-color: #00303F;
+    border: none;
+}
+
+#goback:hover{
+    background-color: #315677;
+}
+
+#go-forward{
+    background-color: #00303F;
+    border: none;
+}
+
+#go-forward:hover{
+    background-color: #315677;
+}
+
+i.bi.bi-info-circle.padded {
+    padding-left: 1rem;
+}
+
+.dropdown-menu {
+    text-align: center !important;
+}
+
+header {
+    background-color: #00303F;
+    display: flex !important;
+    justify-content: center; /* All elements put at the same level */
+    color: inherit;
+    text-align: center;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap; /* Prevents bad design when resizing the page for smaller devices and viewports */
+}
+
+a.btn.btn-secondary.header.no-shadow {
+    background-color: transparent;
+    border: transparent;
+    box-shadow: none;
+}
+
+/* We keep the same styling even when the button is clicked */
+a.btn.btn-secondary.header.no-shadow:focus {
+    background-color: transparent;
+    border: transparent;
+    box-shadow: none;
+}
+
+/* Search container */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 2rem;
+    box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.5);
+}
+.search-field{
+    width: 11rem;
+    border: none !important;
+    outline: none;
+    box-shadow: none !important;
+    border-radius: inherit;
+    background-color: white;
+    padding: 0.7rem 1rem !important;
+    transition: width .3s;
+    font-size: 1rem !important;
+}
+
+.search-field:focus{
+    width: 18rem;
+}
+
+.search-button {
+    border: none;
+    background: none;
+    padding: 0.7rem;
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-button i {
+    font-size: 1.3rem;
+    color: #F2952F;
+}
+
+/* Style for dropdown container */
+.custom-dropdown-container {
+    position: relative;
+    display: inline-block;
+    right: 0.6rem;
+}
+
+/* Style for dropdown icon */
+.custom-dropdown-icon {
+    cursor: pointer;
+    /* Add any additional styling for the icon */
+    color: black; /* Change icon color to black */
+    border-radius: var(--bs-border-radius);
+    padding: 0.6rem; /* Adjust padding for better appearance */
+    background-color: #f9f9f9; /* Background color for the icon */
+    display: flex; /* Use flexbox to center content */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    width: auto;
+    height: auto;
+}
+.custom-dropdown-icon text {
+    padding: 0.3rem;
+}
+
+/* Style for dropdown content */
+.custom-dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 6rem;
+    box-shadow: 0rem 1.5rem 2rem 0rem rgba(0,0,0,0.2);
+    z-index: 1;
+    right: 0;
+    left: auto; /* Adjust position to open on the left */
+    border-radius: var(--bs-border-radius);
+    padding: 1rem;
+    margin-top: var(--bs-border-radius);
+    text-align: center;
+}
+
+/* Style for dropdown links */
+.custom-dropdown-content a,
+.custom-dropdown-content button {
+    color: black;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    display: block;
+    border: none; /* Remove button border */
+    background: none; /* Remove button background */
+    width: 100%; /* Ensure buttons take up full width */
+    text-align: center; /* Align button text to the left */
+    border-radius: var(--bs-border-radius);
+}
+
+/* Change color of dropdown links on hover */
+.custom-dropdown-content a:hover,
+.custom-dropdown-content button:hover {
+    background-color: var(--bs-black);
+    color: #f1f1f1;
+}
+
+/* Dropdown container */
+.user-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+input#title:focus {
+    box-shadow: 0 0 5px rgba(81, 203, 238, 1);
+    padding: 0.3rem 0 0.3rem 1rem !important;
+    margin: 0.5rem 1rem 0.5rem 0;
+    border: 0.2rem solid rgba(81, 203, 238, 1);
+}
+
+/* Dropdown button (image) */
+.user-dropbtn {
+    cursor: pointer;
+    margin-left: 0.4rem;
+    color: darkorange;
+    width: 2.5rem;
+    height: 2.5rem;
+    /*box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);*/
+}
+
+img#open-popup {
+    border-radius: 50%;
+}
+
+#user-menu {
+    display: flex;
+    align-items: center;
+    --bs-btn-padding-x: 0.5rem;
+    border-radius: 26%/50%;
+}
+
+#user-menu:hover {
+    background-color: #315677;
+
+}
+
+#menu-icon {
+    font-size: 1.6rem;
+    margin-left: 0.6rem;
+}
+
+/* Dropdown content (hidden by default) */
+.user-dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    border-radius: 20px; /* Make it round */
+    z-index: 1;
+}
+
+/* Links inside the dropdown */
+.user-dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    border-radius: 20px; /* Make it round */
+}
+
+/* Change color of dropdown links on hover */
+.user-dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+/* Show the dropdown menu (use JS to add this class to the dropdown-content container when the user clicks on the image) */
+.user-show {
+    display: block;
+}
+.magnifying_glass {
+    padding-left: 10px;
+}
+
+.form-search{
+    margin-top: 0 !important;
+}
+
+.button-login-together{
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    flex-wrap: nowrap;
+    width: 80%;
+    justify-content: space-around;
+}
+
+#close-button{
+    margin-left: 1rem;
+}
+
+#home-title{
+    margin-top: 0;
+}
+
+@media (max-width: 477px) {
+    #home-title{
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+    .form-search{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .search-field:focus{
+        width: 14rem;
+        max-width: 85%;
+    }
+}
+

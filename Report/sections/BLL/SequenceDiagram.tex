@@ -1,0 +1,68 @@
+\subsection{Sequence Diagram}
+
+In this section we will describe the sequence diagrams for three of the main operations performed by a generic user. We opted to show the following $3$ sequence diagrams (we have included other $2$ diagrams in the folder "Report's diagrams" in Bitbucket; they illustrate the setting of "exchange\_completed" field and the displaying of received requests):
+\begin{itemize}
+    \item Add a new comic
+    \item Get information of a comic
+    \item Send request for a comic
+\end{itemize}
+They are reported below, with a thorough description for each diagram.
+\subsubsection*{Add new comic}
+\includegraphics[width=\textwidth]{media/sequence-diagrams/addNewComic.png}
+%describe here the sequence diagram
+The sequence diagram depicted above shows the operations performed when a user adds a new comic. 
+The user begins the process by clicking on the \textit{add} button on the web interface.
+This action triggers a GET request to the web server for the URL /comic/add. The web server receives the request and instantiates a new instance of the ComicServlet class. The service method is then called on the ComicServlet object. Since it is a GET request, the doGet method is invoked.
+
+The doGet method retrieves the HTML page that displays the form for adding a new comic. This HTML page is then sent back to the user's web browser for display, through which he will be able to fill in the fields to add the comic.
+
+Once the user fills out the form with details about the new comic and submits them by clicking the button \textit{add}, a POST request is sent back to the web server for the same URL, /comic/add. The web server again creates a new instance of the ComicServlet class and calls its service method. Different with respect to the first time, as it is a now POST request, the doPost method is executed.
+
+The doPost method extracts the comic information submitted by the user from the form data. It then establishes a connection to the database using getConnection. A new instance of the InsertComicInfoDAO class is created. The InsertComicInfoDAO object then calls its access method.
+
+Within the access method, an SQL statement is created to add the new comic information to the appropriate table in the database. 
+
+Once the comic information is processed, the ComicServlet generates the HTML content for the homepage, reflecting the addition of the new comic. The ComicServlet then sends a redirect response to the user's web browser, directing them to the homepage.
+
+The user's web browser receives the redirect response and retrieves the updated HTML content for the homepage from the web server. Finally, the user's web browser displays the homepage.
+
+After this procedure, the user will be able to find his comic inside of the website.
+
+\subsubsection*{Get information of a comic}
+\includegraphics[width=\textwidth]{media/sequence-diagrams/getComicInfo.png}
+%describe here the sequence diagram
+
+The user begins the process by clicking on the link on the web page. This action triggers a GET request to the web server, which makes a request to ComicServlet. The doGet method is invoked, as it is a GET request, and a new connection to the database is created. An instance of ComicInfoDAO is also created with the conncection and the comic id. 
+
+After creating the instance, ComicServlet accesses AbstractDAO, which in return invokes the doAccess method on the instance of GetComicInfoDAO. This latter DAO executes the SELECT\_INFO statement on the database server and process the results obtained to create a comic. The new comic is returned to ComicServlet, where its information are processed and an HTML page is generated.
+
+This page is returned to the web server and LoadPhotoServlet is instantiated. After initializing AbstractDatabaseServlet, an HTTP request is forwarded to LoadPhotoServlet. From here, the doGet method is invoked and a connection to the database is created. Then a new instance of LoadComicImagesDAO is created and from the AbstractDAO it is accessed with the doAccess method.
+
+LoadComicsImagesDAO the LOAD\_IMAGES statement is executed and the result is obtained from the database. This is then processed and a new image is created. After this, the new image is saved and returned both to AbstractDAO and LoadPhotoServlet. After retrieving the result of the method getOutParam the image is processed by LoadPhotoServlet and is then returned to the web server. Finally, the web server returns the HTML page with the information of the comic, including the images linked to that comic.
+
+\subsubsection*{Send request for a comic}
+\includegraphics[width=\textwidth]{media/sequence-diagrams/sendRequest.png}
+
+%describe here the sequence diagram
+
+The user begins the process by clicking a button, to send a request for a specific comic. This action invokes the method POST which triggers an HTTP request to the web server. After receiving the request, the method doPost is invoked by ComicServlet, as it is a POST request (since the user is sending a request, information such as the comic id and the lender id is treated with a POST method).
+The doPost method extracts the comic information submitted by the user from the request data. Next, the servlet establishes a connection to the database that stores the comic library information and retrieved the borrower id from the current session. Also, by using GetPenaltyCounterDAO we are able to determine if either of the users implied in the exchange of the comic have penalties. This verification is done by accessing the database with their ids and check the PENALTY\_COUNTER for both, and returning the value. 
+
+After this, there can be $3$ different scenarios:
+\begin{itemize}
+    \item The \textbf{lender} has a value of penalties equal to $3$: he receives a message informing him that he has reached the maximum number of penalties and therefore is not able to do any more borrowing or lending of books.
+    \item The \textbf{borrower} has a value of penalties equal to $3$: he receives a message informing him that he has reached the maximum number of penalties and therefore is not able to do any more borrowing or lending of books.
+    \item There are no problems with the penalties of each user in the interaction and the exchange is able to continue.
+\end{itemize}
+In the first two cases the interaction stops immediately, whereas in the last scenario the exchange continues. Analyzing the latter case, as it is the most interesting to be studied, a new instance of SendRequestDAO is created. After this, the statement to check the number of activated negotiations that are not finished is executed. Then, after processing the result, the statement to check the number of coins available is executed and again the result is checked. Subsequently, the statement to check if the borrower has already sent the request is executed and the result is checked. Finally, an INSERT\_NEW\_NEGOTIATION statement is executed if possible. ComicServlet receives a boolean value for the values 'possible' or 'already exists'. 
+
+Now, there can be $3$ different scenarios again:
+\begin{itemize}
+    \item Not enough coins: error message to notify the borrower.
+    
+    \item Request already sent: the borrower has already sent a request for that comic.
+
+    \item Negotiation has no problem: the request is sent to the other user.
+\end{itemize}
+
+The informative message (stating if the negotiation went through) is processed and an HTML page is created. The page is then returned and to the user, showing the information of the comic.

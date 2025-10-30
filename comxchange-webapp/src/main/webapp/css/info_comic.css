@@ -1,0 +1,190 @@
+header {
+    width: 100%;
+    margin-bottom: 30px; /* Space between header and main content */
+    background-color: #A3CBDE;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #00303F;
+}
+
+.centering{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.comic-info {
+    background-color: #A3CBDE;
+    width: 100%;
+    max-width: 700px;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+}
+
+.comic-footer button, form{
+    display: flex;
+}
+
+.comic-header {
+    display: flex;
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+    padding: 16px;
+    background-color: #A3CBDE;
+    color: #00303F;
+}
+
+.comic-image {
+    position: relative;
+    display: inline-block;
+    flex: 1 1 150px; /* Adjust to allow flexibility */
+    margin-bottom: 16px; /* Margin for spacing on small screens */
+}
+
+.comic-image img {
+    max-width: 45%; /* Make image responsive */
+    height: auto;
+    border-radius: 4px;
+    background-color: #d8d8d8;
+}
+
+.availability {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    padding: 5px;
+    border-radius: 3px;
+    font-weight: bold;
+    color: #00303F;
+}
+
+.comic-details {
+    flex: 1; /* Take the remaining space */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.comic-meta {
+    text-align: left;
+    font-size: 18px; /* Increased font size */
+
+}
+
+.comic-meta h1 {
+    margin: 0 0 20px 0; /* Added bottom margin */
+    font-size: 28px; /* Increased font size */
+}
+
+.comic-meta p {
+    margin: 20px 0; /* Increased top and bottom margin */
+    line-height: 1.4;
+    font-size: 18px; /* Increased font size */
+}
+
+.comic-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #FFFFFF;
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px; /* Margin for spacing on small screens */
+}
+
+#background-width{
+    max-width: 90%;
+}
+
+.user-avatar img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 8px;
+    margin-top: 10px;
+}
+
+.user-name {
+    font-size: 16px;
+    color: #00303F;
+    margin-top: 10px;
+}
+
+.button-padded{
+    padding: 1rem !important;
+}
+
+#button-profile{
+    padding-inline: 0.5rem;
+    border-radius: 5rem !important;
+}
+
+#save-button{
+    padding-inline: 0.5rem;
+    border-radius: 5rem !important;
+}
+
+.send-button{
+    border-radius: 5rem !important;
+}
+
+.comic-button {
+    background-color: #3C5B6F;
+    color: #F1F1E6;
+    border: none;
+    padding: 2%;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.no-margin-top{
+    margin-top: 0;
+}
+
+.user-avatar img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 8px;
+    margin-top: 10px;
+}
+
+.user-name p {
+    margin: 0;
+    padding-left: 10px;
+    color: #F1F1E6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .comic-header {
+        flex-direction: column; /* Stack elements vertically */
+    }
+
+    .comic-details {
+        margin-left: 0;
+        margin-top: 16px; /* Add spacing on small screens */
+    }
+
+    .comic-footer {
+        flex-direction: column;
+    }
+
+    .comic-footer form{
+        margin-bottom: 0.5rem;
+    }
+
+    .user-info {
+        margin-bottom: 16px;
+    }
+}
+
+

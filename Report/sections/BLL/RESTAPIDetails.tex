@@ -1,0 +1,162 @@
+\subsection{REST API Details}
+
+%List here a few resources retrievable via REST API
+We report here 4 different resource types that our web application handles during its functioning.
+
+\subsubsection*{Retrieve all the requests received for a certain comic}
+
+% the description of the resource
+
+\begin{itemize}
+    \item URL: \texttt{/rest/negotiation/received/\{user\_id\}/\{comic\_id\}}
+    \item Method: \texttt{GET}
+    \item {URL Parameters: \\Required:}
+        \begin{itemize}
+            \item user\_id: \{String\}
+            \item comic\_id: \{String\}
+        \end{itemize}
+    \item Data Parameters:\\
+    No data params required.
+    \item Success Response:\\
+    \textbf{Code}: 200\\
+    \textbf{Content}: \{"resource-list":[\{"20":\{"sendingTime":"2024-04-24 14:41:55.295293",\\"id":20,"comic":9,"borrower":2,"lender":3,"approvalStatus":true\}\}, \\
+    \{"20":\{"sendingTime":"2024-04-25 18:37:55.315222",\\"id":21,"comic":9,"borrower":7,"lender":3,"approvalStatus":true\}\}]\}
+        \item Error Response: \\
+    \textbf{Code}: 404 NOT FOUND \\
+          \textbf{Content}: \{"message":\{"message":"No requests found for this user and comic", "error-code":"E4B5","error-details":""\}\}\\
+          \textbf{When}:  No requests are associated to the requested comic and user\newline\newline
+          \textbf{Code}: 400 BAD REQUEST \\
+          \textbf{Content}: \{"message":\{"message":"Cannot search Requests(s): wrong format for URI /negotiation/received/\{userid\}/\{comicid\}.","error-code":"E4A7","error-details":"For input string: \"1\_0\""\}\} \\
+          \textbf{When}: The request is not written properly, so user id and comic id are not numbers \newline\newline
+          \textbf{Code}: 500 INTERNAL SERVER ERROR \\
+          \textbf{Content}: \{"message":\{"message":"Cannot search Requests(s): unexpected database error."\}\} \\
+          \textbf{When}: An unexpected internal server error happens\newline\newline
+    
+    
+\end{itemize}
+
+\subsubsection*{Delete a request previously sent}
+
+% the description of the resource
+
+
+\begin{itemize}
+    \item URL: \texttt{/rest/negotiation/sent/\{user\_id\}/\{neg\_id\}}
+    \item Method: \texttt{DELETE}
+    \item {URL Parameters: \\Required:}
+        \begin{itemize}
+            \item user\_id: \{String\}
+            \item neg\_id: \{String\}
+        \end{itemize}
+    \item Data Parameters:\\
+    No data params required.
+    \item Success Response:\\
+    \textbf{Code}: 200\\
+    \textbf{Content}: \{"5":\{"id":5,"comic":146,"borrower":1,"lender":25\}\}
+     \item Error Response: \\
+    \textbf{Code}: 404 NOT FOUND \\
+          \textbf{Content}: \{"message":\{"message":"No requests found for this user and comic", "error-code":"E4B5","error-details":""\}\}\\
+          \textbf{When}:  No request is associated to that id\newline\newline
+          \textbf{Code}: 400 BAD REQUEST \\
+          \textbf{Content}: \{"message":\{"message":"Cannot search Requests(s): wrong format for URI /negotiation/sent/\{userid\}/\{negid\}.","error-code":"E4A7","error-details":"For input string: \"1\_0\""\}\} \\
+          \textbf{When}: The request is not written properly, so user id and neg id are not numbers \newline\newline
+          \textbf{Code}: 500 INTERNAL SERVER ERROR \\
+          \textbf{Content}: \{"message":\{"message":"Cannot remove Requests(s): unexpected database error."\}\} \\
+          \textbf{When}: An unexpected internal server error happens\newline\newline
+    
+\end{itemize}
+
+\subsubsection*{Send a request to borrow a certain comic}
+
+% the description of the resource
+
+
+\begin{itemize}
+    \item URL: \texttt{/comic/request}
+    \item Method: \texttt{POST}
+    \item {URL Parameters:}
+        No data params required.
+    \item Data Parameters:\\Required:
+        \begin{itemize}
+            \item lender\_id: \{String\}
+            \item comic\_id: \{String\}
+        \end{itemize}
+    
+    \item Success Response:\\
+    \textbf{Code}: 200 OK\\
+    \textbf{Content}: \{"message":\{"message":"Request successfully sent"\}\}
+\item Error Response: \\
+    \textbf{Code}: 400 BAD REQUEST \\
+          \textbf{Content}: \{"message":\{"message":"You can't send a request to yourself", "error-code":"E4B4","error-info":"Operation Not Permitted"\}\}\\
+          \textbf{When}:  A user tries to send a request to its own comic\newline\newline
+          \textbf{Code}: 403 FORBIDDEN \\
+          \textbf{Content}: {"message":{"message":"You can't send a request, you've reached 3 penalties.","error-code":"E4B0","error-info":"Operation Not Permitted"}} \\
+          \textbf{When}: The user cannot send a request because he has already three penalties \newline\newline
+          \textbf{Code}: 403 FORBIDDEN \\
+          \textbf{Content}: {"message":{"message":"You can't send a request to this user that has reached 3 penalties.","error-code":"E4B0","error-info":"Operation Not Permitted"}} \\
+          \textbf{When}: The user cannot send a request to a user that has three penalties \newline\newline
+          \textbf{Code}: 409 CONFLICT \\
+          \textbf{Content}: {"message":{"message":"You've already sent a request, check in the section My-interests","error-code":"E4B6","error-info":"Operation Not Permitted"}} \\
+          \textbf{When}: The user is trying to send a request but another request has already been sent \newline\newline
+          \textbf{Code}: 403 FORBIDDEN \\
+          \textbf{Content}: {"message":{"message":""Not enough coins to send a new request","error-code":"E4B7","error-info":"Operation Not Permitted"}} \\
+          \textbf{When}: The user hasn't enough coins to handle another request \newline\newline
+          \textbf{Code}: 500 INTERNAL SERVER ERROR \\
+          \textbf{Content}: \{"message":\{"message":"Cannot search Requests(s): unexpected database error."\}\} \\
+          \textbf{When}: An unexpected internal server error happens\newline\newline
+
+
+    
+\end{itemize}
+
+
+\subsubsection*{Perform the signup operation}
+
+% the description of the resource
+
+
+\begin{itemize}
+    \item URL: \texttt{/user/signup/}
+    \item Method: \texttt{GET}
+    \item URL Parameters: none
+    \item Data Parameters: 
+    \begin{itemize}
+        \item mail = {string}
+        \item username = {string}
+        \item password = {string}
+        \item name = {string}
+        \item username = {username}
+        \item province = {string}
+        \item CAP = {string}
+        \item city = {string}
+    \end{itemize}
+    \item Success Response: \\
+          \textbf{Code}: 200 \\
+          \textbf{Content}: The user has signed up successfully \newline
+    \item Error Response: \\
+          \textbf{Code}: 400 BAD REQUEST\\
+          \textbf{Content}:  \{"message":\{"message":"Invalid input photo media type." ,"error-code":"E4A3"\} \} \\
+          \textbf{When}:  the user loads an image with an invalid input photo media type\newline\newline
+
+          \textbf{Code}: 400 BAD REQUEST\\
+          \textbf{Content}: \{"message":\{"message":"Some fields are empty","error-code":"E4B1", "error-info":"Missing fields"\} \} \\
+          \textbf{When}: the user tries to sign up without filling mandatory fields like the password or the username.\newline\newline
+         
+          \textbf{Code}: 400 BAD REQUEST\\
+          \textbf{Content}: \{"message":\{"message":"This is not an email.","error-code":"E4B2", "error-info":"Email not compliant"\} \} \\
+          \{"message":\{"message":"This password is not compliant.","error-code":"E4B2", "error-info":"Password not compliant"\} \} \\
+          \textbf{When}: \begin{itemize}
+              \item the password doesn't respect the criteria specified by the tag shown to the user.
+              \item the email provided doesn't respect the email-format specified by the tag shown to the user.\newline
+          \end{itemize} 
+          
+          \textbf{Code}:  409 CONFLICT\\
+          \textbf{Content}: \{"message":\{"message":"The user is already subscribed!.","error-code":"E4B6", "error-info":"Signup not allowed"\} \} \\
+          \textbf{When}: in the application there's already a user with  these data\newline
+
+          \textbf{Code}: 500 INTERNAL SERVER ERROR\\
+          \textbf{Content}: \{"message":\{"message":"An error occurred SQL, SERVLET" or "An error occurred handling numbers","error-code":"E5A1"\} \} \\
+          \textbf{When}: if there is an SQLException or a NumberFormatException, this error is returned\newline\newline
+                    
+\end{itemize}
+

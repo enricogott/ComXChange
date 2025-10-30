@@ -1,0 +1,19 @@
+#footer-bar {
+    text-align: center;
+    padding: 1.4rem 0;
+    margin-top: 2rem;
+    background-color: #00303F;
+}
+
+#footer-text{
+    color: #f0f0f0;
+}
+#text-center{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+footer{
+    margin-top: auto;
+}

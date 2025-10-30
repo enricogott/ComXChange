@@ -1,0 +1,133 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFF0DA !important;
+    margin: 0;
+    padding: 0;
+}
+
+input#title-comic:focus{
+    box-shadow: none !important;
+    padding: 1.5% !important;
+    margin: 0.5rem 1rem 0.5rem 0 !important;
+    border: inherit !important;
+}
+
+h2 {
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background-color: #A3CBDE;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #00303F;
+    font-family: "Luckiest Guy", serif;
+    font-style: normal;
+}
+
+.add-form {
+    width: 80%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #A3CBDE;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.form-group{
+
+    margin:1%;
+}
+
+.form-group input[type="text"],
+input[type="file"],
+select {
+    width: 100%;
+    padding: 1.5%;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    box-sizing: border-box;
+    background-color: #FFF0DA;
+    transition: border-color 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.form-group input[type="text"]:focus,
+input[type="file"]:focus,
+select:focus {
+    border-color: #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.button-container {
+    text-align: center;
+}
+
+.add-comic-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    background-color: #3C5B6F;
+    border-radius: 20px;
+    color: #FFF;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+    background-color: #3c5b78;
+}
+
+.required {
+    color: red;
+}
+
+.note {
+    text-align: center;
+    color: #333;
+    font-size: 14px;
+}
+
+.icon-rtl:hover + .icon-text {
+    opacity: 1;
+}
+
+.tooltip-custom{
+    position: absolute;
+    left: calc(100% - 1.5em);
+    font-size: 1.3rem;
+}
+
+#change-photo{
+    margin-top: 0.5rem;
+}
+
+#isbn-custom{
+    margin-top: 0.35rem;
+}
+
+@media (max-width: 600px) {
+    .tooltip-custom{
+        position: absolute;
+        left: calc(100% - 1.3em);
+        font-size: 1.3rem;
+    }
+
+    #isbn-custom{
+        margin-top: 0;
+    }
+
+    #change-photo{
+        margin-top: 0.25rem;
+    }
+}

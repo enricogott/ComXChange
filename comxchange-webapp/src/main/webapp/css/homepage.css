@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        form {
+            margin-top: 1.5%;
+        }
+        .button-container {
+            margin-top: 10px;
+            text-align: center;
+        }
+        .button-container button {
+            margin-right: 10px;
+        }
+        .comics-section {
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        h1 {
+            /*font-family: Honk;*/
+            margin: 0; /* Remove default margin */
+            flex: 1; /* Grow to fill remaining space */
+            text-align: center; /* Center text within the title */
+        }
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+        .dropbtn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Dropdown button on hover & focus */
+        .dropbtn:hover, .dropbtn:focus {
+            background-color: #3e8e41;
+        }
+
+        /* The container <div> - needed to position the dropdown content */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown content (hidden by default) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* Links inside the dropdown */
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* Change color of dropdown links on hover */
+        .dropdown-content a:hover {background-color: #f1f1f1;}
+
+        /* Show the dropdown menu on hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Change the background color of the dropdown button when the dropdown content is shown */
+        .dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+        }
+        /* Style for the search button */
+
+        .dropdown-content::before {
+            content: '';
+            position: absolute;
+            top: -10px; /* Offset to ensure triangle doesn't cover button */
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 0 10px 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent #f9f9f9 transparent;
+        }
+        .homepage-link {
+            text-decoration: none; /* Remove underline */
+            color: inherit; /* Inherit text color */
+            padding: 10px 20px; /* Increase padding to create larger clickable area */
+        }
+        .search-symbol {
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>');
+            background-size: cover;
+        }
+        /* Style for dropdown container */
+        .custom-dropdown-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Style for dropdown icon */
+        .custom-dropdown-icon {
+            cursor: pointer;
+            /* Add any additional styling for the icon */
+            color: black; /* Change icon color to black */
+            border-radius: 50%; /* Make it round */
+            padding: 10px; /* Adjust padding for better appearance */
+            background-color: #f9f9f9; /* Background color for the icon */
+            width: 40px; /* Set width equal to height */
+            height: 40px; /* Set height equal to width */
+            display: flex; /* Use flexbox to center content */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+        }
+
+        /* Style for dropdown content */
+        .custom-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            left: -140px; /* Adjust position to open on the left */
+            border-radius: 20px; /* Make it round */
+            padding: 10px; /* Add padding for better appearance */
+        }
+
+        /* Style for dropdown links */
+        .custom-dropdown-content a,
+        .custom-dropdown-content button {
+            color: #b0a7a7;
+            padding: 12px 16px;
+            border-radius: 20px; /* Make it round */
+            text-decoration: none;
+            display: block;
+            border: none; /* Remove button border */
+            background: none; /* Remove button background */
+            width: 100%; /* Ensure buttons take up full width */
+            text-align: left; /* Align button text to the left */
+        }
+
+        /* Change color of dropdown links on hover */
+        .custom-dropdown-content a:hover,
+        .custom-dropdown-content button:hover {
+            background-color: #f1f1f1;
+        }
+        /* Dropdown container */
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button (image) */
+        .user-dropbtn {
+            cursor: pointer;
+            margin-left: 20px;
+            color: darkorange;
+            width: 45px;
+            height: 45px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+        }
+
+        /* Dropdown content (hidden by default) */
+        .user-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            border-radius: 20px; /* Make it round */
+            z-index: 1;
+        }
+
+        /* Links inside the dropdown */
+        .user-dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-radius: 20px; /* Make it round */
+        }
+
+        /* Change color of dropdown links on hover */
+        .user-dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+        /* Show the dropdown menu (use JS to add this class to the dropdown-content container when the user clicks on the image) */
+        .user-show {
+            display: block;
+        }
+
+
+        /*POPUP LOGIN CSS*/
+        .popup{
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            right: 50%;
+            width: 25rem;
+            max-width: 80%;
+            height: auto !important;
+            max-height: 90%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            z-index: 2;
+            display: none;
+            transition: opacity 0.2s ease;
+            text-align: center;
+            text-align: -webkit-center;
+            padding-top: 2.5%;
+            background-color: #f1f1e6;
+        }
+        .signup-form::-webkit-scrollbar {
+            background: #f1f1e6;
+            border-radius: 10px;
+        }
+
+        .signup-form::-webkit-scrollbar-thumb {
+            background-color: #888;
+            border-radius: 10px;
+            border: 3px solid #f1f1e6;
+        }
+
+        .signup-form::-webkit-scrollbar-thumb:hover {
+            background-color: #555;
+        }
+
+        .close-button{
+            display: block;
+            cursor: pointer;
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #F2952F;
+            line-height: 1em;
+        }
+
+        .pop-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            position: relative;
+        }
+
+        .pop-header .login{
+            cursor: pointer;
+            border: none;
+            outline: none;
+            background: none;
+            font-size: 1.25rem;
+            color: darkorange;
+            font-family: "Kanit", sans-serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .pop-header .signup{
+            cursor: pointer;
+            border: none;
+            outline: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: bold;
+            color: grey;
+            font-family: "Kanit", sans-serif;
+            font-weight: 600;
+            font-style: normal;
+        }
+        .pop-body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            position: relative;
+
+        }
+
+        /* Classe per mostrare l'overlay */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+            display: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .form-field, .form-control {
+            width: 95% !important; /* Larghezza del popup meno 40px di padding totale (20px per lato) */
+            padding: 0.5rem 0.3rem 0.5rem 0.8rem !important;
+            margin: 0.5rem 0.4rem 0.5rem 0.4rem !important;
+            border: none;
+            border-radius: 3rem !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            resize: none;
+            /*background-color: #F1F1E6;*/
+        }
+
+
+        .form-field::placeholder{
+            color: #00303F;
+            font-family: "Kanit", sans-serif;
+            font-weight: 300;
+            font-style: normal;
+        }
+
+        .login-form{
+            display: block;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; /* Aggiunto per centrare gli elementi */
+            margin-top: 1%;
+            width:90%;
+        }
+        div.login {
+            position:relative;
+            width: 50%;
+            text-align: center;
+        }
+        div.signup {
+            position:relative;
+            width:50%;
+            text-align: center;
+
+        }
+
+        .signup-form{
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; /* Aggiunto per centrare gli elementi */
+            max-height: 20rem;
+            padding: 0.4rem;
+            margin-bottom: 2%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .submit{
+            padding: 0.5rem;
+            margin-top: 4%;
+            width: 35%;
+            border-radius: 30px;
+            align: center;
+            border: none;
+            background-color: #F2952F;
+            color: white;
+            cursor: pointer;
+        }
+
+.invalid-feedback, valid-feedback {
+    margin-top: .1rem;
+    font-size: .7em;
+}

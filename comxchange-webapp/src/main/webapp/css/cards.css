@@ -1,0 +1,31 @@
+.card-search{
+    height: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-card-container{
+    height: 30rem;
+    width: 2rem;
+    margin-bottom: 2rem;
+}
+
+.img-search-card{
+    width: 80%;
+    height: 80%;
+}
+
+.header-cards{
+    font-family: "Luckiest Guy", serif;
+    color: #00303F;
+}
+
+.header-cards:hover, .custom-card-text:hover{
+    color: #315677;
+    text-decoration: none !important;
+}
+
+.custom-card-text{
+    color: #00303F;
+}

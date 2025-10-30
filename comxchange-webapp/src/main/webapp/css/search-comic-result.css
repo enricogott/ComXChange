@@ -1,0 +1,248 @@
+
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+			background-color: #f5f5f5;
+		}
+		h1 {
+			text-align: center;
+			color: #333;
+		}
+		table {
+			margin: 20px auto;
+			border-collapse: collapse;
+			width: 80%;
+			background-color: #fff;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+		table th, table td {
+			padding: 10px;
+			text-align: left;
+		}
+		table th {
+			background-color: #333;
+			color: #fff;
+		}
+		th, td {
+			border-bottom: 1px solid #ddd;
+		}
+		tr:hover {
+			background-color: #f2f2f2;
+		}
+		h2 {
+			text-align: center;
+			margin-top: 20px;
+			color: #888;
+		}
+		form {
+			text-align: center;
+			margin-top: 20px;
+		}
+		.button {
+			padding: 10px 20px;
+			background-color: #007bff;
+			color: #fff;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+			margin-right: 10px;
+		}
+		.button:hover {
+			background-color: #0056b3;
+		}
+		.dropbtn {
+			background-color: #4CAF50;
+			color: white;
+			padding: 16px;
+			font-size: 16px;
+			border: none;
+			cursor: pointer;
+		}
+
+		/* Dropdown button on hover & focus */
+		.dropbtn:hover, .dropbtn:focus {
+			background-color: #3e8e41;
+		}
+
+		/* The container <div> - needed to position the dropdown content */
+		.dropdown {
+			position: relative;
+			display: inline-block;
+		}
+
+		/* Dropdown content (hidden by default) */
+		.dropdown-content {
+			display: none;
+			position: absolute;
+			background-color: #f9f9f9;
+			min-width: 160px;
+			box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+			z-index: 1;
+			color: black;
+		}
+
+		/* Links inside the dropdown */
+		.dropdown-content a {
+			color: black;
+			padding: 12px 16px;
+			text-decoration: none;
+			display: block;
+		}
+
+		/* Change color of dropdown links on hover */
+		.dropdown-content a:hover {background-color: #f1f1f1;}
+
+		/* Show the dropdown menu on hover */
+		.dropdown:hover .dropdown-content {
+			display: block;
+		}
+
+		/* Change the background color of the dropdown button when the dropdown content is shown */
+		.dropdown:hover .dropbtn {
+			background-color: #3e8e41;
+		}
+		/* Style for the search container */
+		.search-container {
+			position: relative;
+		}
+
+		/* Style for the search input */
+		.search-container input[type=text] {
+			padding: 10px; /* Add padding for better appearance */
+			margin-right: 10px; /* Add some space between the input and the button */
+			border: none; /* Remove default border */
+			border-radius: 5px; /* Add border radius for rounded corners */
+			font-size: 16px; /* Adjust font size */
+		}
+
+		/* Style for the search button */
+		.search-container button {
+			padding: 10px; /* Add padding for better appearance */
+			border: none; /* Remove default border */
+			background: #ccc; /* Add background color */
+			border-radius: 5px; /* Add border radius for rounded corners */
+			cursor: pointer; /* Change cursor to pointer on hover */
+		}
+		.dropdown-content::before {
+			content: '';
+			position: absolute;
+			top: -10px; /* Offset to ensure triangle doesn't cover button */
+			left: 50%;
+			transform: translateX(-50%);
+			border-width: 0 10px 10px 10px;
+			border-style: solid;
+			border-color: transparent transparent #f9f9f9 transparent;
+		}
+		header {
+			background-color: #333;
+			color: #fff;
+			text-align: center;
+			display: flex; /* Use flexbox */
+			justify-content: space-between; /* Align items with space between them */
+			align-items: center; /* Center items vertically */
+			padding: 20px;
+			margin-bottom: 20px;
+		}
+		.homepage-link {
+			text-decoration: none; /* Remove underline */
+			color: inherit; /* Inherit text color */
+			padding: 10px 20px; /* Increase padding to create larger clickable area */
+		}
+		.search-symbol {
+			width: 20px;
+			height: 20px;
+			background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>');
+			background-size: cover;
+		}
+		/* Style for dropdown container */
+		.custom-dropdown-container {
+			position: relative;
+			display: inline-block;
+		}
+
+		/* Style for dropdown icon */
+		.custom-dropdown-icon {
+			cursor: pointer;
+			border-radius: 50%; /* Make it round */
+			width: 40px; /* Set width equal to height */
+			height: 40px; /* Set height equal to width */
+			display: flex; /* Use flexbox to center content */
+			justify-content: center; /* Center horizontally */
+			align-items: center; /* Center vertically */
+			/* Add any additional styling for the icon */
+		}
+
+		/* Style for dropdown content */
+		.custom-dropdown-content {
+			display: none;
+			position: absolute;
+			background-color: #f9f9f9;
+			min-width: 160px;
+			box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+			z-index: 1;
+			left: -140px; /* Adjust position to open on the left */
+			border-radius: 20px; /* Make it round */
+			padding: 10px; /* Add padding for better appearance */
+		}
+
+		/* Style for dropdown links */
+		.custom-dropdown-content a {
+			color: black;
+			padding: 12px 16px;
+			text-decoration: none;
+			display: block;
+		}
+
+		/* Change color of dropdown links on hover */
+		.custom-dropdown-content a:hover {
+			background-color: #f1f1f1;
+		}
+		/* Style for dropdown container */
+		.filter-dropdown {
+			position: relative;
+			display: inline-block;
+			border-radius: 10px; /* Rounded corners */
+			overflow: hidden; /* Ensure rounded corners are visible */
+		}
+
+		/* Style for dropdown button */
+		.filter-dropdown-btn {
+			cursor: pointer;
+			padding: 10px 20px; /* Adjust padding */
+			background-color: #f1f1f1;
+			border: none;
+			border-radius: 10px; /* Rounded corners */
+		}
+
+		/* Style for dropdown content */
+		.filter-dropdown-content {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			width: 100%;
+			display: none; /* Initially hidden */
+			background-color: #fff;
+			border: 1px solid #ccc;
+			border-top: none;
+			border-radius: 0 0 10px 10px; /* Rounded corners for bottom */
+		}
+
+		/* Show dropdown content when dropdown button is clicked */
+		.filter-dropdown.active .filter-dropdown-content {
+			display: block;
+		}
+
+		/* Style for filter options */
+		.filter-dropdown-content a {
+			display: block;
+			padding: 10px;
+			text-decoration: none;
+			color: #333;
+		}
+
+		/* Change color of filter options on hover */
+		.filter-dropdown-content a:hover {
+			background-color: #f1f1f1;
+		}
+	

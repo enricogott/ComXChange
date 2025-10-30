@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>comXchange - Sign In</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+    }
+    .container {
+      width: 300px;
+      margin: 50px auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+    }
+    h2 {
+      color: #555;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    input[type="checkbox"] {
+      margin-right: 5px;
+    }
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    p {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>comXchange</h1>
+  <h2>Login</h2>
+  <form action="" method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <br>
+    <input type="password" name="password" id="password" placeholder="Password" required>
+    <br>
+    <button type="submit">Login</button>
+    <br>
+    <input type="checkbox" name="remember-me" id="remember-me">
+    <label for="remember-me">Remember Me</label>
+    <br>
+    <a href="psw_forgot.html" id="forgot-password">Forgot Password?</a>
+    <br>
+    <p>Nuovo su Comxchange? <a href="/user/signup">Join now</a></p>
+  </form>
+</div>
+</body>
+</html>

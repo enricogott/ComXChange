@@ -1,0 +1,71 @@
+\subsection{REST API Summary}
+
+%describe the REST API. If needed, add a few lines of text here, describing the content of the table.
+The rest API is studied to experiment with multiple different approaches to the REST paradigm. More in detail, some
+endpoints are developed in a more traditional way, with the entirety of the
+information needed to satisfy the request directly in the URI. Other endpoints require additional information
+(such as the type of operation required) as additional parameters in the request. Notice that all rest resources are mapped under the URI /rest/*.\\
+Part of the URIs are filtered through the only implemented filter: all logged-in users have access to all the functionalities of the web application. Indeed, each user can be both a lender or a receiver, depending on the specific negotiation. 
+
+\begin{longtable}{|p{.45\columnwidth}|p{.1\columnwidth} |p{.3\columnwidth}|p{.05\columnwidth}|} 
+\hline
+\textbf{URI} & \textbf{Method} & \textbf{Description} & \textbf{Filter} \\\hline
+/user/signup & GET &  brings a new user to the page for registration in comXchange & NO\\\hline
+/user/signup & POST & user can register into comXchange & NO\\\hline
+/user/login & GET & brings the user to the page to log into comXchange & NO\\\hline
+/user/login & POST & user can log into comXchange & NO\\\hline
+/user/update & GET & brings the user to the page to update the profile & YES\\\hline
+/user/update & POST & user can update the profile & YES\\\hline
+
+/comic/add & GET & brings the user to the page to insert a new comic & YES\\\hline
+/comic/add & POST & user can insert a new comic & YES\\\hline
+/comic/info & GET & user can visualize the information about a comic & YES\\\hline
+/comic/update & GET & brings the user to the page to update the information of a comic & YES\\\hline
+/comic/update & POST & user can update the information of a comic & YES\\\hline
+/comic/request & POST & user sends a request for a comic & YES\\\hline
+
+/chat & GET &allows to visualize the chat between two users & YES\\\hline
+/chat & POST & the user can send a message to another user & YES\\\hline
+
+/load-photo/comic & GET & shows the photos of a comic & YES\\\hline
+/load-photo/user & GET & shows the photo of a user & YES\\\hline
+
+/my-interests/requests-sent & GET & shows the user the requests sent & YES\\\hline
+/my-interests/in-progress & GET & shows the user the negotiations in progress & YES\\\hline
+/my-interests/final-status & GET & shows all the completed negotiations & YES\\\hline
+/my-interests/requests-sent & POST & the user can remove a request sent & YES\\\hline
+/my-interests/in-progress & POST & the user can set delivery ack & YES\\\hline
+
+/logout & GET & the user can log out & YES\\\hline
+
+/search & GET & search for a comic by name or collection & NO\\\hline
+/ & GET & homepage & NO\\\hline
+
+/library & GET & show user library & YES\\\hline
+
+/saved & GET & show user saved comics & YES\\\hline
+/saved & POST & user can save a comic & YES\\\hline
+
+/review & POST & sends review of a comic or user & YES\\\hline
+
+/requests & GET & show requests received for a certain comic & YES\\\hline
+/requests & POST & accept a request related to a certain comic & YES\\\hline
+
+/rest/chat & GET & display chat & NO\\\hline
+/rest/negotiation & POST & create a negotiation & NO\\\hline
+/rest/negotiation/sent/\{user\_id\} & GET & display requests sent & NO\\\hline
+/rest/negotiation/sent/\{user\_id\}/\{neg\_id\} & DELETE & delete a request sent & NO\\\hline
+/rest/chat/\{lender\}/\{borrower\} & POST & send a message & NO\\\hline
+/rest/negotiation/received/\{user\_id\}/\{comic\_id\} & GET & display requests received & NO\\\hline
+/rest/user & POST & create a new user & NO\\\hline
+/rest/user/profile/{id} & GET & display user profile & NO\\\hline
+
+
+\caption{Description of the REST API of the web application}
+
+
+
+\label{tab:termGlossary}
+\end{longtable}
+
+\newpage

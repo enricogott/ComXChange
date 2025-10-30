@@ -1,0 +1,238 @@
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], input[type="file"] {
+    background-color: #f0f8ff; /* Light blue background */
+    color: #093265;           /* Navy text color */
+    border: 2px solid #000080; /* Navy border */
+    padding-left: 10px;
+    padding-bottom: 2px;
+    font-size: 20px;
+}
+
+/* Styles for disabled inputs */
+input[type="text"]:disabled, input[type="email"]:disabled, input[type="password"]:disabled, input[type="number"]:disabled, input[type="tel"]:disabled, input[type="file"]:disabled {
+    background-color: #e6e6e6; /* Light gray background for disabled fields */
+    color: #000000 !important;           /* Gray text color */
+    border: 1px solid #c9c9c9 !important; /* Gray border */
+    font-size: 20px;
+    padding-left: 10px;
+    padding-bottom: 2px;
+}
+
+input#username {
+    font-size: 35px !important;
+    padding-left: 15px;
+}
+
+.container {
+    width: 100%; /* Assicurati che il contenitore padre prenda tutta la larghezza */
+    height: 100%; /* Assicurati che il contenitore padre prenda tutta l'altezza */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Styles for editable inputs */
+input[type="text"].editable, input[type="email"].editable, input[type="password"].editable, input[type="number"].editable, input[type="tel"].editable, input[type="file"].editable {
+    background-color: #ffffff; /* White background for editable fields */
+    color: #000000;           /* Black text color */
+    border: 1px solid #313131; /* Black border */
+    padding-left: 10px;
+    padding-bottom: 2px;
+}
+
+.photo {
+    font-size: 0.5rem !important;
+    padding: 0.1rem 0.5rem 0.5rem 0;
+    margin: 0.5rem 0 0.5rem 0;
+}
+
+.coins {
+    font-size: 20px;
+}
+
+select {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #313131;
+    border-radius: 30px;
+    font-size: 20px !important;
+    padding-left: 10px;
+    padding-bottom: 2px;
+    padding-top: 2px;
+}
+
+.info-user {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 80%;
+    max-width: 80%;
+    padding: 2%;
+    border-radius: 25px;
+    background-color: #A3CBDE;
+}
+
+.info-user > *{
+    text-overflow: ellipsis;
+}
+
+/* Styles for disabled select */
+select:disabled {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #c9c9c9 !important;
+    border-radius: 30px;
+    padding-left: 10px;
+    padding-bottom: 2px;
+    padding-top: 2px;
+    font-size: 18px;
+}
+
+input {
+    border-radius: 30px;
+}
+
+.name_surname span {
+    display: inline-block;
+    background-color: #ffffff; /* Light gray background for disabled fields */
+    color: #000000 !important;           /* Gray text color */
+    border: 1px solid #c9c9c9 !important; /* Gray border */
+    font-size: 20px;
+    border-radius: 30px;
+    padding-left: 10px;
+    padding-bottom: 2px;
+    text-align: center;
+}
+
+.row-profile{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.75rem !important;
+}
+
+.row-profile input{
+    text-overflow: ellipsis;
+    text-align: center;
+    margin-top: 0.2rem;
+}
+
+#password{
+    width: 100%;
+}
+
+.img-round{
+    border-radius: 50%;
+    object-fit: cover;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+#img-profile{
+    width: 8rem !important;
+    height: 8rem !important;
+    cursor: pointer;
+}
+.dark-hover:hover{
+     filter: brightness(60%);
+ }
+
+.button {
+    background-color: #3C5B6F;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    margin-top: 40px;
+    margin-right: 10px;
+    padding: 5px 10px !important;
+    border-radius: 3rem !important;
+}
+
+.coins{
+    text-align: right;
+}
+
+.text-rep{
+    margin-left: 20px;
+}
+
+#container-reviews-coins{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+}
+
+.spaced{
+    margin-top: 0.5rem !important;
+}
+
+#column-reviews{
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.password-container{
+    display: flex;
+    align-items: center;
+}
+
+#coins-symbol{
+    padding-inline: 1rem;
+}
+
+.username-container{
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+}
+
+.username-profile{
+    padding: 1.5rem 1rem 0 0;
+}
+
+.photo-aligned{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+}
+
+#coins-amount{
+    display: flex;
+    align-items: center;
+}
+
+.removeButton{
+    position: absolute;
+    bottom: -3px !important;
+    right: 20% !important;
+}
+
+span, input{
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 768px) {
+    .small-device-profile{
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .inside-profile{
+        width: 95% !important;
+        max-width: 100% !important;
+    }
+    .bottom-margin{
+        margin-bottom: 0.5rem;
+    }
+}

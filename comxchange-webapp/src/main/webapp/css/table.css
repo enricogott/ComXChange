@@ -1,0 +1,156 @@
+
+
+.div-container-table {
+    padding: 2% 2%;
+    margin: 3% 3%;
+    position:relative;
+}
+
+.my-table {
+
+    box-shadow: 0 3px 19px rgba(0, 0, 0, 0.3);
+    padding: 1.5%;
+    margin-bottom: 2%;
+    width: 100%;
+    border-radius: 20px;
+    display: table;
+    font-family: "Kanit", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+}
+.my-table tbody {
+    background-color: #FFFFFE;
+    border-radius: 25px;
+}
+.my-table th, .my-table td {
+    padding: 10px;
+    text-align: center;
+}
+.my-table th {
+    font-family: 'Kanit', sans-serif;
+    background-color: lavender;
+    font-size: large;
+    border-bottom-width: medium;
+}
+
+.my-table tr {
+    display: revert;
+    border-bottom-style: solid;
+    border-bottom-color: #21252966;
+    border-bottom-width: medium;
+}
+.my-table .div-ok {
+    border-radius: 20px;
+    border-style: hidden;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #cffcae91;
+    font-family: "Kanit", sans-serif;
+    font-weight: 380;
+    padding: 2%;
+    display: inline-block;
+}
+.my-table .div-fail {margin: 1%;
+    border-radius: 20px;
+    border-style: hidden;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #ff72722b;
+    font-family: "Kanit", sans-serif;
+    font-weight: 380;
+    padding: 2%;
+    display: inline-block;
+}
+
+.my-table h1 {
+    text-align: center;
+    color: #333;
+    font-family: "Luckiest Guy", sans-serif;
+}
+.my-table h2 {
+    text-align: center;
+    color: #888;
+    font-family: "Luckiest Guy", sans-serif;
+}
+.my-table form {
+    text-align: center;
+    margin-top: 2%;
+}
+
+.my-table p {
+    text-align: center;
+    color: #000000;
+}
+.my-table label {
+    text-align: center;
+    font-family: 'Kanit', sans-serif;
+}
+div.popover h3 {
+    text-align: center;
+    font-family: 'Kanit', sans-serif;
+}
+
+div.popover {
+    margin: 1px;
+    border-width: thin;
+    border-color: #212529;
+    box-shadow: rgba(0, 0, 0, 0.3) 0 3px 8px;
+}
+div.popover-body .save-button {
+    position: relative;
+    width: 40%;
+    padding: 4%;
+    margin: 4% ;
+    border-radius: 13px;
+    align-items: center;
+    color: #000000;
+    border-width: revert;
+}
+.my-table .button-review {
+    padding: 4% 2%;
+    margin: 2%;
+    border-radius: 11px;
+    align-items: center;
+    background-color: #3C5B6F;
+    color: white;
+}
+.my-table tr:hover {
+    background-color: #f2f2f2;
+}
+
+.my-table td img {
+    width: 8rem;
+    height: auto;
+}
+
+@media (max-width: 630px) {
+    .my-table, .my-table thead, .my-table tbody, .my-table th, .my-table td, .my-table tr {
+        display: block;
+    }
+
+    .my-table thead tr {
+        display: none;
+    }
+
+    .my-table tr {
+        margin-bottom: 15px;
+        border-bottom: 2px solid #ddd;
+    }
+
+    .my-table td {
+        text-align: center;
+        position: relative;
+    }
+
+    .my-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 50%;
+        padding-left: 10px;
+        font-weight: bold;
+        text-align: left;
+    }
+}
+
+

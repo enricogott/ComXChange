@@ -1,0 +1,150 @@
+\section{Presentation Logic Layer}
+
+%What pages will be present in your project? briefly indicate how your web site will be organized
+
+Our application is made of many different pages, most of which are briefly described below:
+
+\begin{itemize}
+    \item \textbf{Homepage}: A variety of books is presented to the user in the form of multiple categories, based on the distinction done once a comic is added. The homepage contains the links to each of the books shown, a link to the login/signup page and the possibility to search for a book in the library of the application.
+    
+    \item \textbf{Login}: The user can input his/her username and password to login the web application. There is also the possibility to signup in case of a new user, which redirects the (new) user to the Join page.
+
+    \item \textbf{Homepage(logged in)}: Once logged in, the homepage is still very similar to the one shown before the login. There is a new category of books, the 'saved' ones and when clicking the user image now a menu is shown. This displays how many coins the user has and multiple links pointing to: its interests, its library, its favourites. The user can also click a link to add a new book or to log out from the account.
+
+    \item \textbf{Join}: In order to register to the application the user is asked to give some general personal information. There are two fields that are not mandatory: the phone number and the image for the profile.
+
+    \item \textbf{Profile}: Graphically similar to the registration page, this page offers the possibiity to edit personal informations and the password to the account. Moreover, the user can see his rating both as a lender and as a borrower, together with the number of coins currently owned.
+
+    \item \textbf{My library}: This page shows the user the books he has inserted in the application and whether they are currently being loaned or not.
+
+    \item \textbf{My interests}: In this page there are $3$ main sections: \textit{Requests}, \textit{In progress} and \textit{Final status}. In the former, the user can see the status of the requests he has made towards other users' books. In the \textit{In progress} section he is able to see the requests which have been accepted and in the last section there are the finished loans.
+
+    \item \textbf{Search}: This page lets the user look for a book with a specific title or collection. Future improvements of this page could include the addition of filters to the results of the search, in order to make it easier to find the desired books.
+
+    \item \textbf{Info user}: This page shows the comics uploaded by a user, along with the review as a lender and as a borrower. It is shown to those who are looking to borrow a comic from this user.
+
+    \item \textbf{Favourites}: Here a user is able to find all the comics he was interested in and for which he clicked the \textit{save} button.
+
+    \item \textbf{Add/Modify comic}: This page is used to upload (or eventually to modify) a comic.
+
+    \item \textbf{Info comic}: This page is shown when clicking on an ad of a comic. It shows general information regarding the book.
+
+    \item \textbf{Requests}: This page is available as a lender. It is made of two main section: \textit{Requests} and \textit{Loans completed}. In the former there are all the active requests, while in the latter, as the name suggests, there are the completed loans, together with their status.
+
+\end{itemize}
+
+\subsection{Main pages}
+
+%For the main pages put a mockup and describe it in detail.
+
+In this subsection we are going to present and describe more in detail the mock-ups of the main pages among the ones mentioned before. The idea is to present them in the same order as a user would experience our web application.
+
+\subsubsection*{Landing page (Interface mockup)}
+
+\begin{center}
+    \includegraphics[width=13.5cm]{Graphics/Home@1x.png}
+    \label{Homepage_general}
+\end{center}
+
+This is the landing page of our website. The design is simple, yet effective. Users can either be logged in or be guests and, depending on their status, they will be able to do more or less actions. Starting from the latter, guests are able to look at the landing page, which contains a selection of books, varying from the popular ones to the top rated or those divided by category. Moreover, they can look for specific books by using the search tool on the upper right corner of the page. 
+Obviously, they also have the possibility of logging in, or alternatively register to the website in case of new users, by selecting the (only) choice when opening the drop down menu on the upper left corner of the page. 
+Logged in users can exploit all of the previous functions and also they are able to perform more actions. In particular, when opening the drop down menu on the upper left corner of the page, they will be able to choose among the following:
+\begin{itemize}
+    \item Logout: The user has the possibility to log out from his account.
+
+    \item My library: This link redirects the user to the corresponding page, which shows the books he uploaded to the website. 
+
+    \item My interests: By clicking on this button the user is redirected to the page containing all the information regarding active exchanges of books. In particular, this refers to the user when he borrows from other users.
+    
+    \item Saved comics: For each comic there is the possibility to save it. This can be done for multiple reasons, for example a user is interested in a comic but that is being loaned at the moment, so the user save it in order to be able to easily monitor when the book becomes available again and send a request. The link redirects to the page containing all of the saved comics.
+
+    \item Add a new comic: This link redirects the user to the page exploited for adding books to the website, which are also shown in the library of each user.
+
+    \item Profile: Here users can look at the information of their profile. There is also the possibility to modify numerous aspects of the profile.
+\end{itemize}
+
+\subsubsection*{Login (Interface mockup)}
+
+\begin{center}
+    \includegraphics[width=13.5cm]{Graphics/Login@1x.png}
+    \label{Login}
+\end{center}
+
+Continuing the experience of a generic user, usually the first action that is done after opening the website is logging in to it, or register in case of a new user. The user has the possibility to login to the website, by inserting his username and password. In case of new users, there is a link that redirects to the registration page. 
+
+\subsubsection*{Registration (Interface mockup)}
+
+\begin{center}
+    \includegraphics[width=13.5cm]{Graphics/Join@1x.png}
+    \label{Registration}
+\end{center}
+
+In order to subscribe to the website, the user is asked various various personal information. The mandatory fields are shown with an asterisk, and are reported below: 
+\begin{itemize}
+    \item Username
+    \item First name
+    \item Last name
+    \item Email
+    \item Password
+    \item City
+    \item CAP
+    \item Province
+\end{itemize}
+The user can also insert his phone number and add a profile image. It is important to denote that, apart from the usual personal information asked to users, like complete name, email and password, our website asks for the (approximate) position of the user. This is necessary for being able to locate a comic and show it when the users look for that comic, so that they can decide whether it is too far away. The position requested is limited to the postal code of the city, so users are not able to find the addresses of other users through the website, thus ensuring privacy.
+
+\subsubsection*{Add comic (Interface mockup)}
+
+\begin{center}
+    \includegraphics[width=13.5cm]{Graphics/add comic@1x.png}
+    \label{Add comic}
+\end{center}
+
+One of the main pages of the website is certainly the one which enables users to add comics to their library. Following the style of the registration page, there are some mandatory fields:
+\begin{itemize}
+    \item Title
+    \item Publishing year
+    \item Category
+    \item State of wear
+    \item Image
+\end{itemize}
+Among the requested fields there is also \textit{Image}: this is because the user is requested to add at least one image of the comic, in order for the other users to be able to see the comic they are requesting. The other mandatory fields are all standard, except for the state of wear, which is given by the user uploading the book. If on the one hand we are not able to determine if the state of the book inserted corresponds to the truth, on the other hand other users can rely on images (at least one) and reviews of the book. There are $4$ categories: \textit{Comic}, \textit{Manga}, \textit{Graphic novel} and \textit{Other}. 
+Instead, as regards the state of wear of a book, the user can decide among $5$ stages of wear assessment, going from immaculate to very damaged: \textit{Pristine}, \textit{Like new}, \textit{Very good}, \textit{Good} and \textit{Poor}.
+After having completed all the mandatory fields, the user can add the comic to the website by using the \textit{Add} button. The book will also be added and shown in the page \textit{My library}, in which the user will be able to decide if he wants other users to see the comic or not. This decision can be easily reverted by clicking a button on the same page in the library.
+
+\subsubsection*{Saved (Interface mockup)}
+
+\begin{center}
+    \includegraphics[width=13.5cm]{Graphics/Favourites@1x.png}
+    \label{Saved}
+\end{center}
+
+This page contains all the books that the user \textit{saved}. This can be done when opening the book information, which is displayed in a page that will be described and analyzed more in depth later. 
+All the saved books are shown here and be it the case that the user changes his mind and wants to take one comic out of his favourites' list, he can easily do that and the book will not be displayed in this page. 
+
+\subsubsection*{Info comic (Interface mockup)}
+
+\begin{center}
+    \includegraphics[width=13.5cm]{Graphics/info comic@1x.png}
+    \label{Info comic}
+\end{center}
+
+This is the page that is shown when the user clicks on a book he wants to borrow. It shows general information regarding the comic, which will be analyzed when talking about adding a comic to the website. Moreover, there is the rating of the book, or \textit{score}, which is obtained by looking at the review other users have given to such comic. There is a link which brings to the page of the user who uploaded the book, where there are shown also the other books uploaded by that users and his rating both as a rating and as a lender. Finally, if the user is satisfied with everything he can use the \textit{Send request} button to send a request and notify the other user he is interested in the comic.
+
+\subsubsection*{My interests (Interface mockup)}
+
+\begin{center}
+    \includegraphics[width=13.5cm]{Graphics/My interests@1x.png}
+    \label{My interests}
+\end{center}
+
+This page is exploited for users when they play the part of borrowers. It can be thought as $3$ different sections: \textit{Requests}, \textit{In progress} and \textit{Final status}. The former is used first: whenever a user makes a request for a comic, it is shown here. After this, if the other user accept the request (by looking at the requests received in his library), the exchange is moved to the \textit{In progress} section. Then, the lender has to notify in the same section that he has delivered the comic, after which the borrower can confirm whether he has received it or not. The exchange is completed when the book is returned, which is notified to the website by the lender clicking \textit{Yes} in \textit{Exchange completed}. After this, the borrower is given the possibility to review both the comic and the lender in the \textit{Final status} section. 
+
+\subsubsection*{Requests (Interface mockup)}
+
+\begin{center}
+    \includegraphics[width=15cm]{Graphics/Requests@1x.png}
+    \label{Requests}
+\end{center}
+
+This page is the opposite of the \textit{My interests} page. Intended for users when they play the lender role, it enables them to accept or decline the requests from other users regarding their books. After the exchange is completed, the interaction is moved to \textit{Loans completed}, where there is also displayed the status of the loan. In case it was positive, below the status (\textit{Completed} in this case) there is the possibility to review the borrower. Other possibility of the final status of a loan are \textit{Failed} and \textit{Refused}.
+
